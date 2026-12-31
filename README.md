@@ -4,67 +4,48 @@
   <img src="assets/icon.png" alt="SF Manual Tool V2" width="96">
 </p>
 
-เครื่องมือ Open Source สำหรับซ่อมแซมและติดตั้งแพตช์จาก `/sf/manual/` บนหน้าดาวน์โหลดอย่างเป็นทางการ (`https://sf.myarenaonline.com/download`) รวมถึงแก้ไขปัญหา **`A security file does not exist`** (`xldr_specialforce_th_loader_win32.exe`)
+เครื่องมือช่วย **ลงแพตช์** และ **ซ่อมแก้ไขปัญหา `A security file does not exist`** สำหรับเกม Special Force  
+เผยแพร่โค้ดแบบ **Open Source** สามารถเปิดดูซอร์สโค้ดในหน้านี้ได้ทั้งหมด **ไม่มีการดักรหัสผ่าน ไม่มีไวรัส ปลอดภัย 100%** (ดึงไฟล์จากหน้าดาวน์โหลดทางการ `https://sf.myarenaonline.com/download` โดยตรง)
 
-## ดาวน์โหลดไฟล์สำเร็จรูป (`.exe` / `.zip`)
-- ดาวน์โหลดเวอร์ชันล่าสุดได้ที่หน้า **[GitHub Releases](https://github.com/TGZ66/SFTH_Manual_Tool_V2/releases/latest)**
+---
 
-## ตัวอย่างปัญหาที่แก้ไขได้
+## ดาวน์โหลดไปใช้งาน (`.exe` / `.zip`)
+- กดดาวน์โหลดตัวโปรแกรมสำเร็จรูปได้ที่หน้า **[GitHub Releases](https://github.com/TGZ66/SFTH_Manual_Tool_V2/releases/latest)**
+- แตกไฟล์ (หากโหลดเป็น `.zip`) แล้วคลิกขวา **Run as administrator** เพื่อใช้งานได้ทันที
+
+---
+
+## โปรแกรมนี้ทำอะไรได้บ้าง? (2 ฟังก์ชันหลัก)
+
+### 1. แก้ปัญหา `A security file does not exist`
 <img src="assets/error_security_file.png" alt="A security file does not exist">
 
-## คุณสมบัติหลัก
-- **แก้ `A security file does not exist`**:
-  - **แผนที่ 1 (Primary)**: ค้นหาลิงก์ `/sf/manual/` จากหน้า Download โดยตรง (ไม่โหลด CSS/JS/รูปภาพ) รองรับทั้งไฟล์ `.exe` โดยตรง, แพ็กเกจ `SFQAPK01` (ดึงเฉพาะช่วง Byte Range ของไฟล์เป้าหมาย ไม่ต้องโหลดทั้งไฟล์ 900+ MB), และ RAR/SFX RAR
-  - **แผนที่ 2 (Backup)**: ค้นหาไฟล์จาก `.zip` สำรองภายในเครื่อง (เรียงจากใหม่ไปเก่าโดยไม่แตกทั้งไฟล์)
-- **ติดตั้งไฟล์ `/sf/manual/` ทั้งหมด**: ดาวน์โหลดและติดตั้งไฟล์ทั้งหมดจากแพ็กเกจ Manual Patch ลงโฟลเดอร์เกม พร้อมตรวจสอบขนาด, `SHA-256`, `PE Header`, และป้องกัน Path Traversal
-- **GUI ไม่ค้าง**: ทำงานใน Background Thread และอัปเดตหน้าจอผ่าน `root.after()`
+- ดาวน์โหลดเฉพาะไฟล์ `xldr_specialforce_th_loader_win32.exe` ที่ขาดหายหรือเสียหายจากแพตช์ `/sf/manual/` มาซ่อมให้โดยตรง **ไม่ต้องเสียเวลาโหลดแพตช์ทั้งไฟล์ใหญ่**
+- หากเชื่อมต่อเซิร์ฟเวอร์ไม่ได้ จะค้นหาไฟล์จาก `.zip` สำรองภายในเครื่องให้อัตโนมัติ
+
+### 2. โหลดและติดตั้ง Manual Patch แบบเต็ม (`/sf/manual/`)
+- ดึงไฟล์ทั้งหมดจาก Manual Patch ล่าสุดบนเว็บทางการ มาติดตั้งลงโฟลเดอร์เกมให้อัตโนมัติ
+- ตรวจสอบความถูกต้องของไฟล์ (`SHA-256` และขนาดไฟล์) ก่อนนำมาทับไฟล์จริงทุกไฟล์
 
 ---
 
-## การใช้งานจาก Source Code (Open Source)
-
-### 1. ติดตั้ง Dependencies
-ต้องใช้ Python 3.10+ (พร้อม Tkinter) และไลบรารีใน `requirements.txt`:
-```bash
-pip install -r requirements.txt
-```
-
-### 2. รันโปรแกรม
-```bash
-python main_v2.py
-```
-หรือดับเบิลคลิกที่ `Run_v2.bat` (ต้องใช้สิทธิ์ Administrator เพื่อเขียนไฟล์ลงโฟลเดอร์เกม)
+## ความปลอดภัย (Open Source)
+- โค้ดทั้งหมดเขียนด้วย Python อยู่ในไฟล์ [`main_v2.py`](main_v2.py) สามารถเปิดตรวจสอบได้ทุกบรรทัด
+- ไม่มีการเก็บข้อมูลส่วนตัว ไม่มีการดักพาสเวิร์ด และไม่ส่งข้อมูลออกไปไหน
+- เผยแพร่ภายใต้สัญญาอนุญาต [MIT License](LICENSE)
 
 ---
 
-## การ Build เป็นไฟล์ `.exe` และ `.zip` สำหรับ GitHub Releases
+## สำหรับนักพัฒนา / ผู้ที่ต้องการรันหรือ Build จาก Source Code
 
-1. รันสคริปต์ **`build_release.bat`** (หรือรันคำสั่งด้านล่าง):
+1. **ติดตั้ง Library ที่จำเป็น** (Python 3.10+):
    ```bash
-   pip install -r requirements.txt pyinstaller
-   pyinstaller --clean main_v2.spec
+   pip install -r requirements.txt
    ```
-2. ไฟล์ที่ได้:
-   - `dist/main_v2.exe` — ไฟล์ `.exe` แบบ Standalone
-   - `SF_Manual_Tool_V2.zip` — ไฟล์ `.zip` สำหรับอัปโหลดขึ้นหน้า **GitHub Releases**
-
----
-
-## โครงสร้างโฟลเดอร์ V2 สำหรับอัปโหลดขึ้น GitHub
-```text
-V2/
-├── .gitignore          # ป้องกันการ commit ไฟล์ build/dist/.exe/.zip ขึ้น Git
-├── LICENSE             # สัญญาอนุญาตแบบ MIT (Open Source)
-├── README.md           # คู่มือการใช้งานและการ Build
-├── requirements.txt    # รายการ Python packages ที่ต้องใช้
-├── main_v2.py          # ซอร์สโค้ดหลัก V2
-├── main_v2.spec        # ไฟล์ตั้งค่า PyInstaller
-├── icon.ico            # ไอคอนโปรแกรม
-├── Run_v2.bat          # สคริปต์รันโปรแกรมจาก Python
-└── build_release.bat   # สคริปต์ Build .exe และแพ็กเป็น .zip สำหรับ Release
-```
-
-## หมายเหตุสำหรับการเผยแพร่บน GitHub
-- **Source Code**: Push เฉพาะไฟล์โค้ด, `.spec`, `.bat`, `README.md`, `requirements.txt`, `LICENSE`, `.gitignore` และ `icon.ico` (`.gitignore` จะกัน `build/`, `dist/`, `*.exe`, `*.zip` ออกให้อัตโนมัติ)
-- **ไฟล์ `.exe` และ `.zip`**: ให้อัปโหลด `dist/main_v2.exe` และ `SF_Manual_Tool_V2.zip` ไปไว้ในแท็บ **Releases -> Draft a new release** บน GitHub แทนการ commit ลงใน repo โดยตรง
-- **License**: เผยแพร่ภายใต้สัญญาอนุญาต [MIT License](LICENSE)
+2. **รันจาก Source Code**:
+   ```bash
+   python main_v2.py
+   ```
+   หรือดับเบิลคลิก `Run_v2.bat`
+3. **Build เป็นไฟล์ `.exe` และ `.zip`**:
+   ดับเบิลคลิก `build_release.bat` จะได้ไฟล์ `dist/main_v2.exe` และ `SF_Manual_Tool_V2.zip`
