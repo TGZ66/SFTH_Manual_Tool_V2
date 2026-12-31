@@ -1,6 +1,16 @@
 # SF Manual Tool V2
 
+<p align="center">
+  <img src="assets/icon.png" alt="SF Manual Tool V2" width="96">
+</p>
+
 เครื่องมือ Open Source สำหรับซ่อมแซมและติดตั้งแพตช์จาก `/sf/manual/` บนหน้าดาวน์โหลดอย่างเป็นทางการ (`https://sf.myarenaonline.com/download`) รวมถึงแก้ไขปัญหา **`A security file does not exist`** (`xldr_specialforce_th_loader_win32.exe`)
+
+## ดาวน์โหลดไฟล์สำเร็จรูป (`.exe` / `.zip`)
+- ดาวน์โหลดเวอร์ชันล่าสุดได้ที่หน้า **[GitHub Releases](https://github.com/TGZ66/SFTH_Manual_Tool_V2/releases/latest)**
+
+## ตัวอย่างปัญหาที่แก้ไขได้
+<img src="assets/error_security_file.png" alt="A security file does not exist">
 
 ## คุณสมบัติหลัก
 - **แก้ `A security file does not exist`**:
