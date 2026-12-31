@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# PyInstaller build outputs
+build/
+dist/
+*.exe
+*.zip
+
+# Temporary / runtime files
+*.tmp
+*.part
+*.log
